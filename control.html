@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estructuras de Control</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+
+  <!-- Encabezado -->
+  <header class="p-6 bg-gray-800 shadow-lg">
+    <h1 class="text-4xl font-bold text-cyan-300 text-center">Sección 1: Estructuras de Control</h1>
+    <p class="text-center text-gray-300 mt-2">En esta sección se explican los bucles más comunes en Java</p>
+  </header>
+
+  <main class="flex-1 p-8 max-w-5xl mx-auto space-y-12">
+
+    <!-- Bucle while -->
+    <section>
+      <h2 class="text-3xl font-bold text-pink-400 mb-4">🔹 Bucle while</h2>
+      
+      <p class="mb-2"><span class="font-bold text-yellow-300">Definición:</span> 
+        Se utiliza cuando queremos repetir un bloque de código mientras una condición sea verdadera.</p>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Sintaxis:</span></p>
+      <pre class="bg-gray-800 p-4 rounded-lg text-cyan-300 overflow-x-auto text-sm">
+while (condición) {
+    // Código a ejecutar
+}
+      </pre>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Ejemplo práctico:</span></p>
+      <pre class="bg-gray-800 p-4 rounded-lg text-green-300 overflow-x-auto text-sm">
+int i = 1;
+while(i <= 10) {
+    System.out.println("Número: " + i);
+    i++;
+}
+      </pre>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Diagrama de flujo:</span></p>
+      <img src="https://i.ytimg.com/vi/mhf1MTbkeTQ/maxresdefault.jpg" alt="Diagrama While" class="mx-auto rounded-lg shadow-lg w-96">
+    </section>
+
+    <!-- Bucle do-while -->
+    <section>
+      <h2 class="text-3xl font-bold text-green-400 mb-4">🔹 Bucle do-while</h2>
+      
+      <p class="mb-2"><span class="font-bold text-yellow-300">Definición:</span> 
+        Es similar al <code>while</code>, pero garantiza que el bloque se ejecute al menos una vez.</p>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Sintaxis:</span></p>
+      <pre class="bg-gray-800 p-4 rounded-lg text-cyan-300 overflow-x-auto text-sm">
+do {
+    // Código a ejecutar
+} while (condición);
+      </pre>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Ejemplo práctico:</span> Menú que se repite hasta elegir "salir".</p>
+      <pre class="bg-gray-800 p-4 rounded-lg text-green-300 overflow-x-auto text-sm">
+int opcion;
+do {
+    System.out.println("1. Sumar");
+    System.out.println("2. Restar");
+    System.out.println("3. Salir");
+    opcion = 3; // Simulación de elección del usuario
+} while(opcion != 3);
+      </pre>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Diagrama de flujo:</span></p>
+      <img src="https://dcodingames.com/wp-content/uploads/2017/08/animadowhile.gif" alt="Diagrama Do-While" class="mx-auto rounded-lg shadow-lg w-96">
+    </section>
+
+    <!-- Bucle for -->
+    <section>
+      <h2 class="text-3xl font-bold text-cyan-400 mb-4">🔹 Bucle for</h2>
+      
+      <p class="mb-2"><span class="font-bold text-yellow-300">Definición:</span> 
+        Se usa cuando conocemos de antemano el número de repeticiones.</p>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Sintaxis:</span></p>
+      <pre class="bg-gray-800 p-4 rounded-lg text-cyan-300 overflow-x-auto text-sm">
+for (inicialización; condición; incremento) {
+    // Código a ejecutar
+}
+      </pre>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Ejemplo práctico:</span> Recorrer un arreglo de frutas.</p>
+      <pre class="bg-gray-800 p-4 rounded-lg text-green-300 overflow-x-auto text-sm">
+String[] frutas = {"Manzana", "Pera", "Uva"};
+for(int j=0; j < frutas.length; j++) {
+    System.out.println("Fruta: " + frutas[j]);
+}
+      </pre>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Diagrama de flujo:</span></p>
+      <img src="https://dcodingames.com/wp-content/uploads/2017/05/for1.fw_-1024x543.png" alt="Diagrama For" class="mx-auto rounded-lg shadow-lg w-105">
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="p-6 bg-gray-800 text-center text-gray-400">
+    © 2025 Proyecto Java – Estructuras de Control
+  </footer>
+
+</body>
+</html>
+

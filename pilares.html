@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pilares de la Programación Orientada a Objetos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #0a0f24;
+      color: #f1f1f1;
+    }
+    nav {
+      background-color: #111;
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      color: #00ffcc;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #ff00ff;
+    }
+    .container {
+      padding: 40px;
+    }
+    h1, h2, h3 {
+      color: #00ffcc;
+    }
+    pre {
+      background: #111;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .diagram {
+      background: #222;
+      border-left: 4px solid #00ffcc;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 8px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="control.html">Control</a>
+    <a href="clases.html">Clases</a>
+    <a href="pilares.html">Pilares</a>
+  </nav>
+
+  <div class="container">
+    <h1>⚡ Pilares y Conceptos Avanzados de la POO</h1>
+    <p>Hasta ahora vimos cómo crear clases, objetos y métodos… pero ¿qué hace que la Programación Orientada a Objetos (POO) sea tan poderosa? 🤔  
+    ¡Los <b>pilares</b>! Estos principios permiten construir software <b>robusto, modular y reutilizable</b>. Vamos a explorarlos con ejemplos claros y divertidos.</p>
+
+    <!-- Encapsulamiento -->
+    <h2>🔒 Encapsulamiento</h2>
+    <p><b>Definición:</b> Es como ponerle una caja fuerte a los datos. El objeto protege su estado interno (<i>atributos</i>) y solo expone lo que el programador necesita a través de <i>métodos públicos</i>.  
+    Así evitamos que cualquiera cambie datos sensibles sin control.</p>
+    <pre>
+class CuentaBancaria {
+    private double saldo; // ¡oculto al mundo exterior!
+
+    public void depositar(double cantidad) {
+        saldo += cantidad;
+    }
+
+    public void retirar(double cantidad) {
+        if (cantidad <= saldo) {
+            saldo -= cantidad;
+        } else {
+            System.out.println("Fondos insuficientes");
+        }
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+}
+    </pre>
+    <p>🔑 Gracias al encapsulamiento, un cliente no puede modificar el saldo directamente. Solo puede usar <code>depositar()</code> y <code>retirar()</code>, asegurando un control total.</p>
+
+    <!-- Composición -->
+    <h2>🚗 Composición</h2>
+    <p><b>Definición:</b> Relación “<b>tiene un</b>” (has-a). Un objeto puede estar compuesto por otros objetos.  
+    Ejemplo: un coche <i>tiene un</i> motor.</p>
+    <pre>
+class Motor {
+    void encender() {
+        System.out.println("El motor está encendido 🔥");
+    }
+}
+
+class Coche {
+    private Motor motor; // Composición
+
+    public Coche() {
+        motor = new Motor();
+    }
+
+    public void arrancar() {
+        motor.encender();
+        System.out.println("El coche está listo para andar 🚗💨");
+    }
+}
+    </pre>
+    <div class="diagram">
+      [Coche] ---tiene-un---> [Motor]
+    </div>
+
+    <!-- Delegación -->
+    <h2>📋 Delegación</h2>
+    <p><b>Definición:</b> Un objeto no siempre hace todo él mismo: a veces <b>pasa la tarea</b> a otro objeto experto en eso.  
+    Esto se llama <b>delegar</b>.</p>
+    <pre>
+class Impresora {
+    void imprimir(String documento) {
+        System.out.println("Imprimiendo: " + documento);
+    }
+}
+
+class Gerente {
+    private Impresora impresora = new Impresora();
+
+    public void imprimirReporte(String reporte) {
+        // El gerente DELEGA la tarea a la impresora
+        impresora.imprimir(reporte);
+    }
+}
+    </pre>
+    <p>🖨️ El gerente no imprime, ¡eso lo hace la impresora! El gerente solo se encarga de delegar la acción.</p>
+
+    <!-- Wrapper -->
+    <h2>📦 Clases Envoltorio (Wrapper Classes)</h2>
+    <p><b>Definición:</b> En Java, los tipos primitivos (<code>int</code>, <code>double</code>, <code>char</code>, etc.) tienen “clases envoltorio” como <code>Integer</code>, <code>Double</code> y <code>Character</code>.  
+    Estas clases permiten usar valores primitivos en colecciones (ej. <code>ArrayList</code>) y aprovechar métodos útiles.</p>
+    <p>Java facilita esto con <b>autoboxing</b> (de primitivo a objeto) y <b>unboxing</b> (de objeto a primitivo).</p>
+    <pre>
+ArrayList<Integer> numeros = new ArrayList<>();
+
+// Autoboxing: int → Integer
+numeros.add(10);
+numeros.add(20);
+
+// Unboxing: Integer → int
+int suma = numeros.get(0) + numeros.get(1);
+
+System.out.println("Suma: " + suma); // 30
+    </pre>
+    <p>✨ Gracias a los wrappers podemos mezclar la practicidad de los primitivos con la flexibilidad de los objetos.</p>
+
+  </div>
+</body>
+</html>

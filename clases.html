@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clases, Objetos y Métodos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+
+  <!-- Encabezado -->
+  <header class="p-6 bg-gray-800 shadow-lg">
+    <h1 class="text-4xl font-bold text-pink-300 text-center">Clases, Objetos y Métodos</h1>
+    <p class="text-center text-gray-300 mt-2">Cómo modelamos el mundo real en Java</p>
+  </header>
+
+  <main class="flex-1 p-8 max-w-5xl mx-auto space-y-12">
+
+    <!-- Clases y Objetos -->
+    <section>
+      <h2 class="text-3xl font-bold text-cyan-400 mb-4">🔹 Clases y Objetos</h2>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Definición:</span> 
+        Una <b>clase</b> es como un molde o plano (ejemplo: el molde de galletas), mientras que los <b>objetos</b> son las galletas creadas a partir de ese molde.</p>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Ejemplo práctico:</span></p>
+      <pre class="bg-gray-800 p-4 rounded-lg text-green-300 overflow-x-auto text-sm">
+class Coche {
+    String color;
+    String marca;
+    int velocidad;
+
+    void acelerar() {
+        velocidad += 10;
+        System.out.println(marca + " acelera a " + velocidad + " km/h");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Coche coche1 = new Coche();
+        coche1.color = "Rojo";
+        coche1.marca = "Toyota";
+        coche1.velocidad = 0;
+
+        Coche coche2 = new Coche();
+        coche2.color = "Azul";
+        coche2.marca = "Ford";
+        coche2.velocidad = 20;
+
+        coche1.acelerar();
+        coche2.acelerar();
+    }
+}
+      </pre>
+    </section>
+
+    <!-- Métodos -->
+    <section>
+      <h2 class="text-3xl font-bold text-green-400 mb-4">🔹 Métodos</h2>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Definición:</span> 
+        Los métodos representan los <b>comportamientos</b> de un objeto. Son como las acciones que puede realizar.</p>
+
+      <h3 class="text-2xl font-bold text-pink-400 mt-4">✔ Sobrecarga de Métodos (Overloading)</h3>
+      <p class="mb-2">Podemos tener varios métodos con el mismo nombre pero diferentes parámetros.</p>
+
+      <pre class="bg-gray-800 p-4 rounded-lg text-green-300 overflow-x-auto text-sm">
+class Calculadora {
+    int sumar(int a, int b) {
+        return a + b;
+    }
+
+    double sumar(double a, double b) {
+        return a + b;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Calculadora calc = new Calculadora();
+        System.out.println("Suma int: " + calc.sumar(2, 3));
+        System.out.println("Suma double: " + calc.sumar(2.5, 3.7));
+    }
+}
+      </pre>
+    </section>
+
+    <!-- Modificador static -->
+    <section>
+      <h2 class="text-3xl font-bold text-cyan-400 mb-4">🔹 Modificador static</h2>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Explicación:</span> 
+        Un miembro <b>static</b> pertenece a la clase y no a un objeto en particular. Se puede usar sin necesidad de instanciar un objeto.</p>
+
+      <pre class="bg-gray-800 p-4 rounded-lg text-green-300 overflow-x-auto text-sm">
+class Contador {
+    static int numeroDeInstancias = 0;
+
+    Contador() {
+        numeroDeInstancias++;
+    }
+
+    static void mostrarContador() {
+        System.out.println("Número de instancias creadas: " + numeroDeInstancias);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new Contador();
+        new Contador();
+        Contador.mostrarContador();
+    }
+}
+      </pre>
+    </section>
+
+    <!-- Clases Locales -->
+    <section>
+      <h2 class="text-3xl font-bold text-green-400 mb-4">🔹 Clases Locales</h2>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Definición:</span> 
+        Son clases que se definen dentro de un método o bloque de código, y solo se pueden usar en ese contexto.</p>
+
+      <p class="mb-2"><span class="font-bold text-yellow-300">Ejemplo práctico:</span></p>
+      <pre class="bg-gray-800 p-4 rounded-lg text-green-300 overflow-x-auto text-sm">
+public class Main {
+    public static void main(String[] args) {
+
+        class Operacion {
+            int multiplicar(int a, int b) {
+                return a * b;
+            }
+        }
+
+        Operacion op = new Operacion();
+        System.out.println("Multiplicación: " + op.multiplicar(3, 4));
+    }
+}
+      </pre>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="p-6 bg-gray-800 text-center text-gray-400">
+    © 2025 Proyecto Java – Clases, Objetos y Métodos
+  </footer>
+
+</body>
+</html>
